@@ -717,6 +717,12 @@ jobs:
           KSU_DIR=$(dirname "$(realpath "$DRV/kernelsu")")
           echo "KSU_DIR=$KSU_DIR" >> "$GITHUB_ENV"
           cd "$KSU_DIR"
+          # Provide a version.mk placeholder: the workflow expects
+          # kernel/kbuild-config/version.mk but current SukiSU-Nova has no such file.
+          mkdir -p kernel/kbuild-config
+          if [ ! -f kernel/kbuild-config/version.mk ]; then
+            printf 'REPO_OWNER := SukiSU-Nova\nREPO_NAME := SukiSU-Nova\nKSU_VERSION_FULL := v3.0.0@builtin\nKSU_VERSION_API := 3.0.0\n' > kernel/kbuild-config/version.mk
+          fi
 
           # 如果指定了手动 hash，就切换到该提交
           if [[ -n "$MANUAL_HASH" ]]; then
