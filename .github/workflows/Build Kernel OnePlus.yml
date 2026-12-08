@@ -688,6 +688,11 @@ jobs:
       - name: Add SukiSU Nova
         run: |
           cd kernel_workspace/kernel_platform
+          # Pre-clone from GitHub; the upstream setup.sh clones from a slow
+          # self-hosted git (git.zako.shirkneko.top:20004) which times out.
+          if [ ! -d KernelSU ]; then
+            git clone --branch builtin --single-branch https://github.com/SukiSU-Nova/SukiSU-Nova KernelSU
+          fi
           KSU_META="${{ github.event.inputs.KSU_META }}"
 
           # 必须包含两个分隔符（至少四个字段）
